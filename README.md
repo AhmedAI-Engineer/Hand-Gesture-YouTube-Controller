@@ -1,48 +1,61 @@
-Hand Gesture YouTube Controller 🎥🖐️
-This project allows users to control YouTube videos using hand gestures detected via a webcam.
-It uses OpenCV, Mediapipe, and PyAutoGUI to recognize the number of fingers raised and trigger different YouTube actions like Play, Pause, Volume Up, Volume Down, and Next Video — without touching the keyboard or mouse!
+# Hand Gesture YouTube Controller
 
-✨ Features:
-Detect hand gestures using live webcam feed.
+A real-time touchless media controller built with **OpenCV**, **MediaPipe**, and **PyAutoGUI** that tracks 21 hand landmarks from a live webcam feed, counts raised fingers, and triggers YouTube playback and volume controls without touching the keyboard or mouse.
 
-Control YouTube with the following gestures:
+---
 
-1 Finger ➔ Play Video
+## Architecture & Gesture Mapping
 
-2 Fingers ➔ Pause Video
+1. **Webcam Frame Capture (`OpenCV`):** Reads live video frames via `cv2.VideoCapture`.
+2. **Hand Landmark Extraction (`MediaPipe`):** Tracks 21 3D hand landmarks and evaluates fingertip vs. joint positions to count raised fingers (`1–5`).
+3. **Debounced Media Automation (`PyAutoGUI`):** Maps finger counts to system/browser media shortcuts with state debouncing on Play/Pause and on-screen HUD overlays (`Fingers`, `Action`):
 
-3 Fingers ➔ Volume Up
+| Raised Fingers | Action | Triggered Shortcut |
+|---|---|---|
+| `1` | Play | `pyautogui.hotkey('space')` |
+| `2` | Pause | `pyautogui.hotkey('space')` |
+| `3` | Volume Up | `pyautogui.hotkey('volumeup')` |
+| `4` | Volume Down | `pyautogui.hotkey('volumedown')` |
+| `5` | Next Video | `pyautogui.hotkey('nexttrack')` |
 
-4 Fingers ➔ Volume Down
+Press `q` to exit the webcam window.
 
-5 Fingers ➔ Next Video
+---
 
-Real-time feedback of detected gesture and action displayed on screen.
+## Tech Stack
 
-Simple and lightweight — works even on low-end systems.
+- **Language:** Python 3
+- **Computer Vision:** OpenCV (`opencv-python`), MediaPipe (`mediapipe`)
+- **Desktop Automation:** PyAutoGUI (`pyautogui`)
 
-🛠️ Built With:
-Python 3
+---
 
-OpenCV (for image processing)
+## Repository Structure
 
-Mediapipe (for hand landmark detection)
+```text
+Hand-Gesture-YouTube-Controller/
+├── main.py      # Webcam capture, MediaPipe finger counting & PyAutoGUI media control
+└── README.md
+```
 
-PyAutoGUI (for keyboard control)
+---
 
-🚀 How to Run:
-Clone the repository.
+## Setup & Local Run
 
-Install the required libraries:
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/AhmedAI-Engineer/Hand-Gesture-YouTube-Controller.git
+   cd Hand-Gesture-YouTube-Controller
+   ```
 
-bash
-Copy
-Edit
-pip install opencv-python mediapipe pyautogui
-Run the program:
+2. **Install dependencies**
+   ```bash
+   pip install opencv-python mediapipe pyautogui
+   ```
 
-bash
-Copy
-Edit
-python main.py
-Make sure YouTube tab is open and in focus while using the gestures
+3. **Run the controller**
+   ```bash
+   python main.py
+   ```
+
+> Keep your YouTube browser tab active and in focus while using Play/Pause gestures.
